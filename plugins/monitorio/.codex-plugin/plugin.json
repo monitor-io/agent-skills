@@ -1,0 +1,47 @@
+{
+  "name": "monitorio",
+  "version": "1.1.0",
+  "description": "Monitor.io's hosted MCP server and agent skill: set up monitoring for cron jobs, background workers, heartbeats, websites, APIs, and application errors, route alerts, and act on new errors, scheduled sweeps, and incidents.",
+  "author": {
+    "name": "Monitor.io",
+    "url": "https://monitor.io"
+  },
+  "homepage": "https://monitor.io/docs/agent-quickstart",
+  "repository": "https://github.com/monitor-io/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "cron",
+    "monitoring",
+    "heartbeats",
+    "uptime",
+    "alerts",
+    "status pages"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Monitor.io",
+    "shortDescription": "Monitor jobs, sites, and APIs",
+    "longDescription": "Connect Monitor.io's hosted MCP server and agent skill. Your agent finds the scheduled jobs, workers, endpoints, applications, and frontends in your project, asks what you want to monitor, then sets up job monitors, uptime checks, error tracking, web analytics, status pages, and alert routing, and verifies each one. Playbooks in the skill cover what comes after: scheduled sweeps, new errors, incidents, and routines that run your agent unattended.",
+    "developerName": "Monitor.io",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://monitor.io",
+    "privacyPolicyURL": "https://monitor.io/privacy",
+    "termsOfServiceURL": "https://monitor.io/terms",
+    "supportURL": "https://monitor.io/help",
+    "defaultPrompt": [
+      "Set up Monitor.io monitoring for this project",
+      "Which of my Monitor.io monitors are failing right now?",
+      "Send my Monitor.io alerts to Slack"
+    ],
+    "brandColor": "#00B833",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "logoDark": "./assets/icon-dark.svg"
+  }
+}

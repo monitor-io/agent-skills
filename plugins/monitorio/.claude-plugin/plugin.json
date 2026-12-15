@@ -1,0 +1,18 @@
+{
+  "name": "monitorio",
+  "version": "1.1.0",
+  "description": "Monitor.io's hosted MCP server and agent skill: set up monitoring for cron jobs, background workers, heartbeats, websites, APIs, and application errors, route alerts, and act on new errors, scheduled sweeps, and incidents.",
+  "author": {
+    "name": "Monitor.io",
+    "url": "https://monitor.io"
+  },
+  "homepage": "https://monitor.io/docs/agent-quickstart",
+  "repository": "https://github.com/monitor-io/agent-skills",
+  "license": "MIT",
+  "displayName": "Monitor.io",
+  "icon": "./assets/icon.svg",
+  "documentationUrl": "https://monitor.io/docs/agent-quickstart",
+  "supportUrl": "https://monitor.io/help",
+  "privacyPolicyUrl": "https://monitor.io/privacy",
+  "termsOfServiceUrl": "https://monitor.io/terms"
+}

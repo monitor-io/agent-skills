@@ -1,0 +1,15 @@
+{
+  "name": "monitor-io",
+  "description": "Official Monitor.io plugins for coding agents.",
+  "owner": {
+    "name": "Monitor.io",
+    "url": "https://monitor.io"
+  },
+  "plugins": [
+    {
+      "name": "monitorio",
+      "source": "./plugins/monitorio",
+      "description": "Monitor.io's hosted MCP server and agent skill."
+    }
+  ]
+}

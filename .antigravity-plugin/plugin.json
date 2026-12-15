@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "monitorio",
+  "displayName": "Monitor.io",
+  "version": "1.1.0",
+  "description": "Connect Monitor.io's hosted MCP server and agent skill to monitor cron jobs, background workers, heartbeats, websites, APIs, and application errors, route alerts, and act on new errors, scheduled sweeps, and incidents.",
+  "logo": "plugins/monitorio/assets/icon-512.png",
+  "suggestedPrompts": [
+    "Set up Monitor.io monitoring for this project",
+    "Which of my Monitor.io monitors are failing right now?",
+    "Send my Monitor.io alerts to Slack"
+  ],
+  "author": {
+    "name": "Monitor.io",
+    "email": "support@monitor.io",
+    "url": "https://monitor.io"
+  },
+  "homepage": "https://monitor.io/docs/agent-quickstart",
+  "repository": "https://github.com/monitor-io/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "cron",
+    "monitoring",
+    "heartbeats",
+    "uptime",
+    "alerts",
+    "status pages"
+  ],
+  "skills": "plugins/monitorio/skills"
+}

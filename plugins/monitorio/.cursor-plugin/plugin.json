@@ -1,0 +1,24 @@
+{
+  "name": "monitorio",
+  "displayName": "Monitor.io",
+  "version": "1.1.0",
+  "description": "Monitor cron jobs, background workers, heartbeats, websites, APIs, and application errors with Monitor.io, route alerts, and act on new errors, scheduled sweeps, and incidents.",
+  "author": {
+    "name": "Monitor.io",
+    "email": "support@monitor.io"
+  },
+  "homepage": "https://monitor.io/docs/agent-quickstart",
+  "repository": "https://github.com/monitor-io/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "cron",
+    "monitoring",
+    "heartbeats",
+    "uptime",
+    "alerts",
+    "status pages"
+  ],
+  "logo": "assets/logo.svg",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

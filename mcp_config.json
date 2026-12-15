@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "monitorio": {
+      "url": "https://cronitor.io/mcp",
+      "oauth": {}
+    }
+  }
+}
