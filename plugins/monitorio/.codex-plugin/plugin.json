@@ -1,6 +1,6 @@
 {
   "name": "monitorio",
-  "version": "1.1.0",
+  "version": "1.1.0+530619445b3d",
   "description": "Monitor.io's hosted MCP server and agent skill: set up monitoring for cron jobs, background workers, heartbeats, websites, APIs, and application errors, route alerts, and act on new errors, scheduled sweeps, and incidents.",
   "author": {
     "name": "Monitor.io",
