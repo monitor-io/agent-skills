@@ -292,7 +292,7 @@ Create the site and add the tracking snippet from its response to the `<head>` o
 create_site({"name": "Example web app", "origin_allowlist": ["https://example.com"]})
 ```
 
-The snippet holds the site's client key, which is meant for browsers and is not a secret. If the site sets a Content Security Policy, allow `https://rum.cronitor.io` in `script-src` and `connect-src`. After the change is deployed and a person visits the site, confirm pageviews:
+The snippet holds the site's client key, which is meant for browsers and is not a secret. If the site sets a Content Security Policy, allow `https://sites.monitor.io` in `script-src` and `connect-src`. After the change is deployed and a person visits the site, confirm pageviews:
 
 ```text
 query_site({"site": "<site key>", "type": "aggregation", "time": "1h"})
