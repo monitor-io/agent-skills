@@ -1,6 +1,16 @@
+<p>
+  <a href="https://monitor.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://cdn.cronitor.io/static/img/monitorio-logo-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://cdn.cronitor.io/static/img/monitorio-logo-light.svg">
+      <img alt="Monitor.io" src="https://cdn.cronitor.io/static/img/monitorio-logo-light.svg" width="222" height="28">
+    </picture>
+  </a>
+</p>
+
 # Monitor.io agent skill
 
-One skill that lets the agent you already use run [Monitor.io](https://monitor.io) for you: set up monitoring, watch what comes back, and act on it the way you say. [Agent Skills](https://agentskills.io) format. Works with Claude Code, Codex, Cursor, Antigravity and any agent that reads `SKILL.md`.
+One skill that lets the agent you already use run [Monitor.io](https://monitor.io/) for you — error tracking, cron and background jobs, uptime checks, heartbeats, web analytics, and status pages. Set up monitoring, watch what comes back, and act on it the way you say. [Agent Skills](https://agentskills.io) format; works with Claude Code, Codex, Cursor, Antigravity, and any agent that reads `SKILL.md`.
 
 ## Two steps
 
