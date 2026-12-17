@@ -56,7 +56,7 @@ If a request contains several of these tasks, follow only the recipes needed for
 - Prefer installing the appropriate [Monitor.io SDK](https://monitor.io/docs/sdks.md) in the application environment for job monitoring, heartbeats, metrics, error tracking, and monitor configuration; use CronitorCLI for shell commands and host cron, and the monitor's telemetry URL as a fallback. The telemetry URL contains a telemetry-only key and is not a secret.
 - CronitorCLI and the SDKs read `CRONITOR_API_KEY`. `CRONITOR_API_KEY` must be the SDK Integration key. A host where the human ran `cronitor auth login` needs no key. Otherwise, ask the human to add it to the runtime's secret store, copied from Settings → API Keys → SDK Integration. Never ask for the value in chat or commit it.
 - Never send a setup-session ping and claim the workload is monitored. Never deliberately fail a production workload to test alerting.
-- Request event messages, invocation output, request headers or bodies, RUM visitor data, and private status-page configuration only when the task requires them.
+- Request event messages, invocation output, request headers or bodies, site visitor data, and private status-page configuration only when the task requires them.
 - Plan-limit errors return an `upgrade_url`. Stop, report the `message`, show the URL, and do not retry with different values.
 - Rate-limit errors return `retry_after_seconds`. Wait that long and retry once.
 - Report one of three outcomes: `verified`, `configured but unverified`, or `blocked`. Creating a monitor is not by itself verification.
@@ -204,7 +204,7 @@ Choose the monitor that proves the outcome the human cares about:
 | A bounded task started, completed or failed, and how long it took | Job monitor with a Monitor.io SDK or CronitorCLI | [Job monitoring](https://monitor.io/docs/cron-job-monitoring.md) |
 | A process, device, or loop reached a recurring useful checkpoint | Heartbeat monitor with a Monitor.io SDK | [Heartbeat monitoring](https://monitor.io/docs/heartbeat-monitoring.md) |
 | A website, API, port, certificate, or MCP server works from outside its failure domain | Uptime check | [Uptime monitoring](https://monitor.io/docs/uptime-monitoring.md) |
-| Real browser traffic, JavaScript errors, performance, and Web Vitals | Site / RUM | [RUM quickstart](https://monitor.io/docs/rum-quickstart.md) |
+| Real browser traffic, JavaScript errors, performance, and Web Vitals | Site | [Sites quickstart](https://monitor.io/docs/rum-quickstart.md) |
 | Application exceptions, stack traces, and captured error messages | Error App, Monitor.io SDK, and `type=error` monitor | [Add error tracking](#add-error-tracking) |
 | Health and incidents must be communicated to other people | Status page | [Status pages](https://monitor.io/docs/status-pages.md) |
 
@@ -298,7 +298,7 @@ The snippet holds the site's client key, which is meant for browsers and is not 
 query_site({"site": "<site key>", "type": "aggregation", "time": "1h"})
 ```
 
-Automated browsers do not verify the install. Until a real visit arrives, report `configured but unverified`. Use `describe_site_query` for metrics, filters, and date boundaries. See the [RUM quickstart](https://monitor.io/docs/rum-quickstart.md).
+Automated browsers do not verify the install. Until a real visit arrives, report `configured but unverified`. Use `describe_site_query` for metrics, filters, and date boundaries. See the [Sites quickstart](https://monitor.io/docs/rum-quickstart.md).
 
 ### Example: status page
 

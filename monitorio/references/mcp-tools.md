@@ -68,17 +68,17 @@ resource family.
 | `create_maintenance_window` | Schedule a maintenance window, matching `cronitor maintenance create`. | `issue:write` |
 | `update_maintenance_window` | Update supplied maintenance-window fields by key, matching `cronitor maintenance update`. | `issue:write` |
 | `delete_maintenance_window` | Delete one maintenance window by key, matching `cronitor maintenance delete`. | `issue:write` |
-| `list_sites` | List Real User Monitoring sites, matching `cronitor site list`. | `site:read` |
-| `get_site` | Get one RUM site by key, matching `cronitor site get`. | `site:read` |
-| `create_site` | Create a Real User Monitoring site, matching `cronitor site create`. The response includes the install snippet. | `site:write` |
-| `update_site` | Update supplied RUM site settings by key, matching `cronitor site update`. | `site:write` |
-| `delete_site` | Delete one RUM site by key and all its associated monitors, matching `cronitor site delete`. | `site:write` |
-| `query_site` | Query RUM aggregations, breakdowns, time series, funnels, search options, error groups, or explain traffic spikes, matching `cronitor site query`. Site exclude rules hide matching historical events from all site queries; each explain suggested_filters entry carries its {dimension, operator, value} query filter plus exclude_rule (pass non-null exclude_rule to create_site_exclude_rule; null for unsupported dimensions). Use describe_site_query for metric meanings, valid combinations, and complete local-day examples. | `site:read` |
+| `list_sites` | List Monitor.io Sites, matching `cronitor site list`. | `site:read` |
+| `get_site` | Get one site by key, matching `cronitor site get`. | `site:read` |
+| `create_site` | Create a Monitor.io site, matching `cronitor site create`. The response includes the install snippet. | `site:write` |
+| `update_site` | Update supplied site settings by key, matching `cronitor site update`. | `site:write` |
+| `delete_site` | Delete one site by key and all its associated monitors, matching `cronitor site delete`. | `site:write` |
+| `query_site` | Query site aggregations, breakdowns, time series, funnels, search options, error groups, or explain traffic spikes, matching `cronitor site query`. Site exclude rules hide matching historical events from all site queries; each explain suggested_filters entry carries its {dimension, operator, value} query filter plus exclude_rule (pass non-null exclude_rule to create_site_exclude_rule; null for unsupported dimensions). Use describe_site_query for metric meanings, valid combinations, and complete local-day examples. | `site:read` |
 | `list_site_errors` | List JavaScript errors, optionally for one site, matching `cronitor site error list`. | `site:read` |
 | `get_site_error` | Get one JavaScript error by key, matching `cronitor site error get`. | `site:read` |
-| `list_site_exclude_rules` | List exclude rules configured for a RUM site. | `site:read` |
-| `create_site_exclude_rule` | Create an exclude rule for a RUM site to drop matching traffic at intake and hide matching history from queries and alerts. Pass dry_run=true to preview 30-day matching session and event counts before saving. | `site:write` |
-| `delete_site_exclude_rule` | Delete an exclude rule from a RUM site and restore any hidden historical data. | `site:write` |
+| `list_site_exclude_rules` | List exclude rules configured for a site. | `site:read` |
+| `create_site_exclude_rule` | Create an exclude rule for a site to drop matching traffic at intake and hide matching history from queries and alerts. Pass dry_run=true to preview 30-day matching session and event counts before saving. | `site:write` |
+| `delete_site_exclude_rule` | Delete an exclude rule from a site and restore any hidden historical data. | `site:write` |
 | `list_integrations` | List alert destinations on the account. Does not include the service catalogue. | `integration:read` |
 | `get_integration_services` | Return the integration catalogue and whether each service is available on the current plan. | `integration:read` |
 | `create_integration` | Start a browser handoff for a key-based alert destination. Hand authorize_url to the human; they enter the key or webhook URL in the browser. Do not ask for or accept those secrets here. Slack and PagerDuty use connect_integration. Telegram is linked from the bot and returns a docs URL. With add_to, the destination joins those notification lists when the human finishes, even if you stop polling; check_integration_connection reports added_to. | `integration:write` |
@@ -103,4 +103,4 @@ resource family.
 | `rotate_error_app_key` | Rotate an Error App's ingest key and return the updated app with its new ingest_key. The previous ingest key stops accepting events immediately. | `errors:write` |
 | `delete_error_app` | Delete an Error App, its error groups, and its stored error events. This cannot be undone. | `errors:write` |
 | `report_mcp_bug` | Report a bug or confusing behavior in a Monitor.io MCP tool right after it returns an error, produces an unexpected or wrong result, or fails with a schema or validation error you could not resolve. Include the tool name, the arguments you sent, the exact error text, what you expected instead, and your client and model if known. Secrets, API keys, ping/telemetry URLs, tokens, emails, and argument values are stripped before sending; reports are emailed to Monitor.io's support team (not the user's account), do not fix anything, and repeat reports of the same failure are deduplicated. Tell the user when you have filed a report. | `monitor:read` |
-| `render_chart` | Render an interactive chart for Monitor.io monitor metrics, RUM site analytics (timeseries, breakdown, or funnel), or error group 24h sparklines. Hosts that support MCP Apps display line, area, bar, or funnel charts inline. | `monitor:read, site:read, errors:read` |
+| `render_chart` | Render an interactive chart for Monitor.io monitor metrics, site analytics (timeseries, breakdown, or funnel), or error group 24h sparklines. Hosts that support MCP Apps display line, area, bar, or funnel charts inline. | `monitor:read, site:read, errors:read` |
