@@ -13,8 +13,8 @@ get_issue({"key": "K3xQ9", "with_monitor_details": true})
 ```
 
 ```bash
-cronitor monitor list --search checkout-api --with-events --env production
-cronitor issue get K3xQ9 --with-monitor-details
+monicli monitor list --search checkout-api --with-events --env production
+monicli issue get K3xQ9 --with-monitor-details
 ```
 
 From an alert payload: `id` is the monitor key, the last segment of `issue_url` is the issue key, `type` is `Alert` or `Recovery`. Both carry the same `dedup_key`: same key, same problem, same thread. `get_status` returns `state` (`passing`, `failing`, `paused`), `latest_event` and `failing_rules`. Passing already: go to step 6.
@@ -28,9 +28,9 @@ list_issues({"state": ["unresolved"], "env": "production", "detail": "summary"})
 ```
 
 ```bash
-cronitor monitor get checkout-api
-cronitor notification get default
-cronitor issue list --state unresolved --env production
+monicli monitor get checkout-api
+monicli notification get default
+monicli issue list --state unresolved --env production
 ```
 
 `notify` on the monitor lists its notification lists; empty means `default`. Those people have the alert: reply in the same place.
@@ -65,7 +65,7 @@ update_issue({"key": "K3xQ9", "state": "identified", "updates": [{"key": "EXISTI
 ```
 
 ```bash
-cronitor issue update K3xQ9 --data '{"state": "identified", "updates": [{"key": "EXISTING_UPDATE_KEY", "timestamp": "2026-12-05T08:41:00Z", "state": "investigating", "message": "Failing from EU regions only."}, {"timestamp": "2026-12-05T08:52:00Z", "state": "identified", "message": "The 08:30 deploy renamed the EU health check path."}]}'
+monicli issue update K3xQ9 --data '{"state": "identified", "updates": [{"key": "EXISTING_UPDATE_KEY", "timestamp": "2026-12-05T08:41:00Z", "state": "investigating", "message": "Failing from EU regions only."}, {"timestamp": "2026-12-05T08:52:00Z", "state": "identified", "message": "The 08:30 deploy renamed the EU health check path."}]}'
 ```
 
 States: `unresolved`, `investigating`, `identified`, `monitoring`, `resolved`. Who has it: `list_issue_assignees({"search": "dana"})`, then `update_issue({"key": "K3xQ9", "assigned_to": "dana@example.com"})`.
@@ -82,8 +82,8 @@ create_issue({"name": "Checkout failing in Europe", "state": "investigating", "s
 ```
 
 ```bash
-cronitor statuspage list --with-components
-cronitor statuspage component list --statuspage STATUS_PAGE_KEY --with-status
+monicli statuspage list --with-components
+monicli statuspage component list --statuspage STATUS_PAGE_KEY --with-status
 ```
 
 `update_issue` when the issue exists; `create_issue` when no monitor covers the problem. `severity`: `outage`, `minor_outage`, `degraded_performance`, `maintenance`, `operational`, `missing_data`. Customer wording has no hostnames, stack traces, names or guesses.
@@ -108,7 +108,7 @@ create_maintenance_window({"name": "Database upgrade", "start": "2026-12-06T02:0
 ```
 
 ```bash
-cronitor maintenance create --data '{"name": "Database upgrade", "start": "2026-12-06T02:00:00Z", "end": "2026-12-06T03:00:00Z", "monitors": ["nightly-export", "checkout-api"]}'
+monicli maintenance create --data '{"name": "Database upgrade", "start": "2026-12-06T02:00:00Z", "end": "2026-12-06T03:00:00Z", "monitors": ["nightly-export", "checkout-api"]}'
 ```
 
 ## Mistakes

@@ -1,6 +1,6 @@
 # Cronitor monitor YAML
 
-`cronitor sync`, `cronitor monitor create --file`, `cronitor monitor export`, the MCP tool `export_monitors`, and `PUT /api/monitors` with `Content-Type: application/yaml` all share one document format. Sources: https://cronitor.io/docs/monitors-api.md (YAML Configuration and the attribute list) and https://cronitor.io/docs/using-cronitor-cli.md.
+`monicli sync`, `monicli monitor create --file`, `monicli monitor export`, the MCP tool `export_monitors`, and `PUT /api/monitors` with `Content-Type: application/yaml` all share one document format. Sources: https://cronitor.io/docs/monitors-api.md (YAML Configuration and the attribute list) and https://cronitor.io/docs/monitorio-cli.md.
 
 ## Shape
 
@@ -68,7 +68,7 @@ Sending the document again with changed fields updates the named monitors in pla
 
 ## Working with the document
 
-- Export the live account with `export_monitors({})` (MCP), `cronitor monitor export --format yaml --output monitors.yaml` (CLI), or `GET /api/monitors?format=yaml` (REST). Commit the file when the human wants monitoring as code.
-- Apply a file with `cronitor monitor create --file monitors.yaml` or `curl -u "$CRONITOR_API_KEY:" -H "Content-Type: application/yaml" -X PUT --data-binary @monitors.yaml https://cronitor.io/api/monitors`. Add `async: true` and an optional `webhook_url` at the top level for very large documents.
-- `cronitor sync` discovers the host's crontab (or Windows Task Scheduler), creates job monitors in this format, and rewrites the selected crontab entries to `CRONITOR=<key> <command>` (with a `SHELL=/etc/cronitor/shell` line at the top of the crontab) or, for Windows Task Scheduler, to `cronitor exec <key> <command>`. Existing `cronitor exec` lines stay as they are unless `--format=short` is passed; `--format=exec` writes every line as `cronitor exec`. Run `cronitor sync --dry-run` first and get approval before it edits the crontab.
+- Export the live account with `export_monitors({})` (MCP), `monicli monitor export --format yaml --output monitors.yaml` (CLI), or `GET /api/monitors?format=yaml` (REST). Commit the file when the human wants monitoring as code.
+- Apply a file with `monicli monitor create --file monitors.yaml` or `curl -u "$CRONITOR_API_KEY:" -H "Content-Type: application/yaml" -X PUT --data-binary @monitors.yaml https://cronitor.io/api/monitors`. Add `async: true` and an optional `webhook_url` at the top level for very large documents.
+- `monicli sync` discovers the host's crontab (or Windows Task Scheduler), creates job monitors in this format, and rewrites the selected crontab entries to `CRONITOR=<key> <command>` (with a `SHELL=/etc/cronitor/shell` line at the top of the crontab) or, for Windows Task Scheduler, to `monicli exec <key> <command>`. Existing `monicli exec` lines stay as they are unless `--format=short` is passed; `--format=exec` writes every line as `monicli exec`. Run `monicli sync --dry-run` first and get approval before it edits the crontab.
 - Exports do not contain ping URLs or API keys. Telemetry credentials live in the runtime environment, not in this file.

@@ -1,16 +1,6 @@
-<p>
-  <a href="https://monitor.io">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://cdn.cronitor.io/static/img/monitorio-logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://cdn.cronitor.io/static/img/monitorio-logo-light.svg">
-      <img alt="Monitor.io" src="https://cdn.cronitor.io/static/img/monitorio-logo-light.svg" width="222" height="28">
-    </picture>
-  </a>
-</p>
-
 # Monitor.io agent skill
 
-One skill that lets the agent you already use run [Monitor.io](https://monitor.io/) for you — error tracking, cron and background jobs, uptime checks, heartbeats, web analytics, and status pages. Set up monitoring, watch what comes back, and act on it the way you say. [Agent Skills](https://agentskills.io) format; works with Claude Code, Codex, Cursor, Antigravity, and any agent that reads `SKILL.md`.
+One skill that lets the agent you already use run [Monitor.io](https://monitor.io) for you: set up monitoring, watch what comes back, and act on it the way you say. [Agent Skills](https://agentskills.io) format. Works with Claude Code, Codex, Cursor, Antigravity and any agent that reads `SKILL.md`.
 
 ## Two steps
 
@@ -52,11 +42,11 @@ agy plugin install https://github.com/monitor-io/agent-skills                   
 A sweep is these commands:
 
 ```bash
-cronitor monitor list --state failing --env production
-cronitor issue list --state unresolved --env production
-cronitor metric aggregate --type job,check,heartbeat --time 24h --env production
-cronitor monitor list --state paused --env production
-cronitor maintenance list --ongoing --with-monitors
+monicli monitor list --state failing --env production
+monicli issue list --state unresolved --env production
+monicli metric aggregate --type job,check,heartbeat --time 24h --env production
+monicli monitor list --state paused --env production
+monicli maintenance list --ongoing --with-monitors
 ```
 
 ## Routines
@@ -72,10 +62,10 @@ A routine is a trigger, a prompt and a read-only key. `routines.md` has the comm
 | Weekly review | `0 8 * * 1` | A 7-day sweep |
 
 ```text
-0 7 * * * cd /srv/app && cronitor exec --no-stdout agent-sweep claude -p "Run a Monitor.io sweep for production. Report to #ops."
+0 7 * * * cd /srv/app && monicli exec --no-stdout agent-sweep claude -p "Run a Monitor.io sweep for production. Report to #ops."
 ```
 
-`cronitor exec` reports each sweep to a Monitor.io job monitor, so you hear about it when the sweep itself stops running.
+`monicli exec` reports each sweep to a Monitor.io job monitor, so you hear about it when the sweep itself stops running.
 
 ## Make it yours
 
@@ -100,7 +90,7 @@ Whatever you set, the agent asks before anything public, paid or destructive and
 
 ## Connect or sign up
 
-Ask your agent to connect Monitor.io. It reuses an existing connection or walks you through browser sign-in to the hosted MCP server. With the CLI it can run `cronitor auth login --no-browser` and show you the verification URL. No API key or password is pasted into chat. Details: the [hosted MCP server docs](https://monitor.io/docs/mcp-server) and the [agent quick start](https://monitor.io/docs/agent-quickstart.md).
+Ask your agent to connect Monitor.io. It reuses an existing connection or walks you through browser sign-in to the hosted MCP server. With the CLI it can run `monicli auth login --no-browser` and show you the verification URL. No API key or password is pasted into chat. Details: the [hosted MCP server docs](https://monitor.io/docs/mcp-server) and the [agent quick start](https://monitor.io/docs/agents.md).
 
 ## Contributing
 

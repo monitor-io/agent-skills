@@ -34,7 +34,7 @@ exec claude -p "$1" --allowedTools "mcp__cronitor__*" "Read" "Bash(git log:*)" "
 ```
 
 ```text
-0 7 * * * cd /srv/app && cronitor exec --no-stdout agent-sweep .cronitor/run-agent.sh "Read .cronitor/notes.md. Run a Cronitor sweep for production. Report to #ops."
+0 7 * * * cd /srv/app && monicli exec --no-stdout agent-sweep .cronitor/run-agent.sh "Read .cronitor/notes.md. Run a Cronitor sweep for production. Report to #ops."
 ```
 
 Codex: `codex exec "$1"`. In GitHub Actions, with this skill committed under `.claude/skills/`:
@@ -67,7 +67,7 @@ jobs:
 cd "$(dirname "$0")/.." || exit 1
 [ -f "$HOME/.cronitor-agent.env" ] && . "$HOME/.cronitor-agent.env"
 touch .cronitor/failing.last
-CRONITOR_API_KEY="$CRONITOR_READONLY_KEY" cronitor monitor list --state failing --env production --page-size 1000 --format json \
+CRONITOR_API_KEY="$CRONITOR_READONLY_KEY" monicli monitor list --state failing --env production --page-size 1000 --format json \
   > .cronitor/failing.json || exit 1
 jq -r '.monitors[].key' .cronitor/failing.json | sort > .cronitor/failing.now
 new="$(comm -13 .cronitor/failing.last .cronitor/failing.now | tr '\n' ' ')"
@@ -77,7 +77,7 @@ exec .cronitor/run-agent.sh "Read .cronitor/notes.md. Find out why and tell #ops
 ```
 
 ```text
-*/5 * * * * cd /srv/app && cronitor exec --no-stdout agent-watch .cronitor/watch.sh
+*/5 * * * * cd /srv/app && monicli exec --no-stdout agent-watch .cronitor/watch.sh
 ```
 
 ## 4. Start on an alert
@@ -90,8 +90,8 @@ create_integration({"service": "webhook", "name": "agent-on-alert", "add_to": ["
 ```
 
 ```bash
-cronitor connect slack --add-to default
-cronitor connect webhook --name agent-on-alert --add-to default
+monicli connect slack --add-to default
+monicli connect webhook --name agent-on-alert --add-to default
 ```
 
 Slack puts alerts in the channel you read. The webhook is for a URL from your platform that starts a run: Cronitor posts a fixed JSON body and sends no custom headers. From the payload take the keys, and read the rest from Cronitor:
@@ -120,7 +120,7 @@ Read `notes.md` before investigating, add one line after:
 
 ## 6. A monitor on the routine
 
-A sweep that stops running looks the same as a sweep that finds nothing. `cronitor exec agent-sweep ...` reports each run. Create the monitors it reports to, from an interactive session, after a yes:
+A sweep that stops running looks the same as a sweep that finds nothing. `monicli exec agent-sweep ...` reports each run. Create the monitors it reports to, from an interactive session, after a yes:
 
 ```text
 setup_monitor({"type": "job", "key": "agent-sweep", "schedule": "0 7 * * *", "timezone": "America/Los_Angeles", "notify": ["default"]})
@@ -128,8 +128,8 @@ setup_monitor({"type": "job", "key": "agent-watch", "schedule": "*/5 * * * *", "
 ```
 
 ```bash
-cronitor monitor create --data '{"type": "job", "key": "agent-sweep", "schedule": "0 7 * * *", "notify": ["default"]}'
-cronitor monitor create --data '{"type": "job", "key": "agent-watch", "schedule": "*/5 * * * *", "notify": ["default"]}'
+monicli monitor create --data '{"type": "job", "key": "agent-sweep", "schedule": "0 7 * * *", "notify": ["default"]}'
+monicli monitor create --data '{"type": "job", "key": "agent-watch", "schedule": "*/5 * * * *", "notify": ["default"]}'
 ```
 
 ## Mistakes
@@ -140,5 +140,5 @@ cronitor monitor create --data '{"type": "job", "key": "agent-watch", "schedule"
 | Running unattended with the SDK Integration key | That key can write. Use the read-only key |
 | `claude -p` reports no Cronitor tools | Add the server with the Bearer header; a headless run cannot do browser sign-in |
 | `--allowedTools "mcp__cronitor__*"` allows nothing | With the plugin's server the prefix is `mcp__plugin_cronitor_cronitor__*` |
-| Exporting the read-only key around `cronitor exec` | Set it inside the script. `cronitor exec` needs the CLI's own login to report the run |
+| Exporting the read-only key around `monicli exec` | Set it inside the script. `monicli exec` needs the CLI's own login to report the run |
 | Pointing the webhook at GitHub's dispatch API | It needs an auth header the webhook cannot send. Use the watch |

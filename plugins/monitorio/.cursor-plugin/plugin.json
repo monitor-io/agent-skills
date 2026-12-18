@@ -7,7 +7,7 @@
     "name": "Monitor.io",
     "email": "support@monitor.io"
   },
-  "homepage": "https://monitor.io/docs/agent-quickstart",
+  "homepage": "https://monitor.io/docs/agents",
   "repository": "https://github.com/monitor-io/agent-skills",
   "license": "MIT",
   "keywords": [

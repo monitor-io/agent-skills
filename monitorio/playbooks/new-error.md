@@ -12,15 +12,14 @@ get_error_event({"key": "err_0123456789abcdef", "event_id": "0123456789abcdef012
 ```
 
 ```bash
-curl -su "$CRONITOR_API_KEY:" "https://cronitor.io/api/errors?env=production&status=open&orderBy=-first_seen"
-curl -su "$CRONITOR_API_KEY:" "https://cronitor.io/api/errors/err_0123456789abcdef?env=production"
-curl -su "$CRONITOR_API_KEY:" "https://cronitor.io/api/errors/err_0123456789abcdef/events?env=production&limit=20"
+monicli error list --env production --status open --order-by -first_seen --page-size 25
+monicli error get err_0123456789abcdef --env production
+monicli error event list err_0123456789abcdef --env production --limit 20
+monicli error event get err_0123456789abcdef 0123456789abcdef0123456789abcdef
 ```
 
-CronitorCLI has no errors command.
-
 - From an alert: take `error.key` and `environment` from the payload. A spike alert has `error.top` instead, up to three groups, each with a `key`.
-- From a title only: `list_errors({"q": "KeyError", "env": "production", "status": "open"})`.
+- From a title only: `list_errors({"q": "KeyError", "env": "production", "status": "open"})`, or `monicli error list --search KeyError --env production --status open`.
 
 | Field on `get_error` | Tells you |
 | --- | --- |
@@ -68,8 +67,7 @@ update_error({"key": "err_0123456789abcdef", "status": "resolved", "env": "produ
 ```
 
 ```bash
-curl -su "$CRONITOR_API_KEY:" -X PATCH -H "Content-Type: application/json" \
-  -d '{"status": "resolved", "env": "production"}' https://cronitor.io/api/errors/err_0123456789abcdef
+monicli error update err_0123456789abcdef --status resolved --env production
 ```
 
 `resolved` closes the error's open issues and sends a recovery alert; an event 60 seconds or more later alerts again as a regression. `ignored` closes them with no alert and the error stays silent until reopened: always ask. `open` undoes either.
@@ -91,9 +89,9 @@ Line 3 says what you observed and what you infer. No cause yet: say what you rul
 | Mistake | Fix |
 | --- | --- |
 | Leaving out `env` on `get_error` or `list_errors` | Counts and status mix every environment |
-| `update_error` without `env` | It changes the status in every environment |
+| `update_error` or `monicli error update` without `env` | It changes the status in every environment |
 | Resolving to stop the alert | Resolve only after the fix is live |
 | Wrapping the line in `try/except` and moving on | Fix the condition, or say why it cannot be fixed here |
 | Asking a person to paste the request body | Bodies, cookies and sensitive headers are removed on purpose |
 
-No Error App yet (`list_error_apps({})` is empty): "Add error tracking" in `SKILL.md`.
+No Error App yet (`list_error_apps({})` or `monicli error app list` is empty): "Add error tracking" in `SKILL.md`.

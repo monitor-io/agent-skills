@@ -45,4 +45,4 @@ Then sign in to the MCP server from your client (`/mcp` in Claude Code and Antig
 
 ## Privacy and support
 
-Your agent sends Monitor.io only the requests it makes through the MCP server, under your account. Privacy policy: https://monitor.io/privacy. Terms: https://monitor.io/terms. Documentation: https://monitor.io/docs/agent-quickstart. Support: https://monitor.io/help.
+Your agent sends Monitor.io only the requests it makes through the MCP server, under your account. Privacy policy: https://monitor.io/privacy. Terms: https://monitor.io/terms. Documentation: https://monitor.io/docs/agents. Support: https://monitor.io/help.
