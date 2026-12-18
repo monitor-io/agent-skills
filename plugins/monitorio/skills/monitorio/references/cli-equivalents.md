@@ -34,8 +34,8 @@ REST requests use HTTP Basic auth with the API key as the username and an empty 
 | Clone a monitor | `clone_monitor({...})` | `monicli monitor clone K` | `POST /api/monitors/clone` |
 | Pause / unpause | `pause_monitor({"key": K, "hours": H})`, `unpause_monitor({"key": K})` | `monicli monitor pause K [--hours H]`, `monicli monitor unpause K` | `GET /api/monitors/K/pause/H`, `GET /api/monitors/K/pause/0` |
 | Import local cron jobs | (not available; runs on the host) | `monicli sync [--dry-run]` | `PUT /api/monitors` with YAML |
-| Wrap a scheduled command | (not available; runs on the host) | `monicli exec --no-stdout K <command>` | Telemetry API `GET https://cronitor.link/p/:ingestKey/K?state=run|complete|fail` |
-| Send a heartbeat ping | (never through MCP) | `monicli ping K` | `GET https://cronitor.link/p/:ingestKey/K` |
+| Wrap a scheduled command | (not available; runs on the host) | `monicli exec --no-stdout K <command>` | Telemetry API `GET https://ingest.monitor.io/p/:ingestKey/K?state=run|complete|fail` |
+| Send a heartbeat ping | (never through MCP) | `monicli ping K` | `GET https://ingest.monitor.io/p/:ingestKey/K` |
 
 ## Metrics
 
