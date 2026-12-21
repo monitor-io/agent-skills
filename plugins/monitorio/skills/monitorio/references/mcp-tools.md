@@ -15,67 +15,67 @@ resource family.
 | `list_failing_monitors` | List monitors that are currently failing, in the default environment unless env is given. | `monitor:read` |
 | `setup_monitor` | Create or update ONE job, heartbeat, or check monitor from a human description, by stable key. Accepts human schedules like 'every 30 minutes', applies presets, checks plan limits, and returns ingest_key for SDK instrumentation. Prefer this over create_monitors unless you already have exact API-shaped monitor objects or need to create many at once. Over the plan's monitor limit, the monitor is saved disabled and the response adds monitor_quota; tell the human. | `monitor:write` |
 | `get_setup_context` | Get what an agent needs before setting up monitoring or error tracking: the plan and its limits, the default environment and notification list, the ingest_key that SDKs send pings and errors with, when an SDK Integration key is needed instead, and the error-tracking tools. Never returns a secret key. | `monitor:read` |
-| `list_monitors` | List, filter, search, sort, and paginate monitors, matching `cronitor monitor list`. Use detail=summary for inventory; get_monitor for configuration. Request credentials are omitted from both. | `monitor:read` |
-| `search_monitors` | Search monitors with Monitor.io's scoped query syntax, matching `cronitor monitor search`. | `monitor:read` |
-| `get_monitor` | Get one monitor by key, matching `cronitor monitor get`. | `monitor:read` |
-| `create_monitors` | Create one or more monitors from exact API-shaped monitor objects (all Monitor API fields), matching `cronitor monitor create`; bulk input uses the API's idempotent upsert. Request configuration is replaced, not merged: do not submit redacted reads; use update_monitor to preserve hidden fields. For a single monitor from a human description prefer setup_monitor. Over the plan's monitor limit, extra monitors are saved disabled and the response adds monitor_quota naming them; tell the human. For an OAuth-protected MCP server, call start_mcp_oauth first and pass mcp.oauth_connection. | `monitor:write` |
+| `list_monitors` | List, filter, search, sort, and paginate monitors, matching `monicli monitor list`. Use detail=summary for inventory; get_monitor for configuration. Request credentials are omitted from both. | `monitor:read` |
+| `search_monitors` | Search monitors with Monitor.io's scoped query syntax, matching `monicli monitor search`. | `monitor:read` |
+| `get_monitor` | Get one monitor by key, matching `monicli monitor get`. | `monitor:read` |
+| `create_monitors` | Create one or more monitors from exact API-shaped monitor objects (all Monitor API fields), matching `monicli monitor create`; bulk input uses the API's idempotent upsert. Request configuration is replaced, not merged: do not submit redacted reads; use update_monitor to preserve hidden fields. For a single monitor from a human description prefer setup_monitor. Over the plan's monitor limit, extra monitors are saved disabled and the response adds monitor_quota naming them; tell the human. For an OAuth-protected MCP server, call start_mcp_oauth first and pass mcp.oauth_connection. | `monitor:write` |
 | `update_monitor` | Update one monitor by key while preserving omitted API fields, including nested request fields. Omitted notify fields (alerts, warnings, events) are preserved. An unchanged [REDACTED URL] marker preserves the saved URL. Supply a complete URL to replace it. Request headers and cookies are replacement maps: use {} to clear them, and an empty body to clear it. To reconnect an MCP check with OAuth, call start_mcp_oauth and pass mcp.oauth_connection. | `monitor:write` |
 | `list_schedule_suggestions` | List unpaused jobs that either have no schedule but run on a steady interval (kind='missing') or keep failing and recovering because their runs shifted off their configured schedule (kind='drifted'), each with the suggested schedule and evidence. To apply a suggestion, follow with update_monitor: key, schedules set to a list holding the suggested schedule, and grace_seconds when present. | `monitor:read` |
-| `delete_monitors` | Delete one or more monitors by key, matching `cronitor monitor delete`. | `monitor:write` |
-| `export_monitors` | Export every matching monitor as Monitor.io YAML, matching `cronitor monitor export`. Request headers, cookies, bodies, and URL credentials are redacted; restore them before importing. | `monitor:read` |
-| `clone_monitor` | Clone a monitor and optionally give the clone a new name, matching `cronitor monitor clone`. | `monitor:write` |
-| `pause_monitor` | Pause a monitor indefinitely or for a fixed number of hours, matching `cronitor monitor pause`. Retrying a timed pause restarts its duration from the retry time. | `monitor:write` |
-| `unpause_monitor` | Resume alerting for a paused monitor, matching `cronitor monitor unpause`. | `monitor:write` |
+| `delete_monitors` | Delete one or more monitors by key, matching `monicli monitor delete`. | `monitor:write` |
+| `export_monitors` | Export every matching monitor as Monitor.io YAML, matching `monicli monitor export`. Request headers, cookies, bodies, and URL credentials are redacted; restore them before importing. | `monitor:read` |
+| `clone_monitor` | Clone a monitor and optionally give the clone a new name, matching `monicli monitor clone`. | `monitor:write` |
+| `pause_monitor` | Pause a monitor indefinitely or for a fixed number of hours, matching `monicli monitor pause`. Retrying a timed pause restarts its duration from the retry time. | `monitor:write` |
+| `unpause_monitor` | Resume alerting for a paused monitor, matching `monicli monitor unpause`. | `monitor:write` |
 | `start_mcp_oauth` | Start an OAuth sign-in for an MCP check of an OAuth-protected MCP server. Returns authorize_url for the human, a connection id to poll with get_mcp_oauth_status, and expires_in. Tokens stay in Monitor.io. | `monitor:write` |
 | `get_mcp_oauth_status` | Poll a sign-in started by start_mcp_oauth: pending, ready, failed (with an error code), or expired (the time ran out or a monitor already used it). | `monitor:read` |
-| `get_metrics` | Answer trend questions like 'how has p90 duration changed this month' or 'how has queue_depth trended'. Returns time series for the requested built-in fields or one custom metric (each reported value on the same short windows job charts use for raw points, otherwise avg and count per bucket), per monitor per environment (or per region for checks), matching `cronitor metric get`. Use metric_names to list known custom metric names. Requires at least one of monitors, groups, tags, or types. | `monitor:read` |
-| `get_aggregates` | Answer questions like 'how many times did the nightly import fail last week' or 'which checks had the worst success rate'. Returns totals for the range per monitor per environment (or per region for checks): run_count, complete_count, fail_count, tick_count, alert_count, event_count, duration_mean, downtime_seconds, uptime, and a derived success_rate, matching `cronitor metric aggregate`. Requires at least one of monitors, groups, tags, or types. | `monitor:read` |
-| `list_status_pages` | List status pages with optional status and component expansions, matching `cronitor statuspage list`. | `statuspage:read` |
-| `get_status_page` | Get one status page by key, matching `cronitor statuspage get`. | `statuspage:read` |
-| `create_status_page` | Create a status page, matching `cronitor statuspage create`. | `statuspage:write` |
-| `update_status_page` | Update supplied status-page fields by key, matching `cronitor statuspage update`. | `statuspage:write` |
-| `delete_status_page` | Delete one status page by key, matching `cronitor statuspage delete`. | `statuspage:write` |
-| `list_status_page_components` | List components, optionally filtered to one status page, matching `cronitor statuspage component list`. | `statuspage:read` |
-| `create_status_page_component` | Add a monitor, group, or custom component to a status page, matching `cronitor statuspage component create`. | `statuspage:write` |
-| `update_status_page_component` | Update supplied component fields or relationships, matching `cronitor statuspage component update`. | `statuspage:write` |
-| `delete_status_page_component` | Delete one component by key, matching `cronitor statuspage component delete`. | `statuspage:write` |
-| `list_issues` | List, filter, search, sort, and paginate issues, matching `cronitor issue list`. Use detail=summary for triage without update history; get_issue for details. | `issue:read` |
-| `get_issue` | Get one issue by key with optional relationship expansions, matching `cronitor issue get`. | `issue:read` |
-| `create_issue` | Create an issue, optionally publishing it to status pages, matching `cronitor issue create`. | `issue:write` |
-| `update_issue` | Update supplied issue fields by key, matching `cronitor issue update`. Relationship arrays replace existing relationships. The updates array replaces the history: omitted existing update keys are deleted, and entries without keys create new updates. Fetch the issue first; retrying unkeyed updates is not idempotent. | `issue:write` |
-| `resolve_issue` | Resolve one issue and reset its failing monitors to healthy by default, matching `cronitor issue resolve`. | `issue:write` |
-| `delete_issue` | Delete one issue by key, matching `cronitor issue delete`. | `issue:write` |
-| `bulk_update_issues` | Delete, change state, or assign multiple issues, matching `cronitor issue bulk`. Resolving open issues resets their failing monitors by default. | `issue:write` |
-| `list_notification_lists` | List notification lists, matching `cronitor notification list`. | `monitor:read` |
-| `get_notification_list` | Get one notification list by key, matching `cronitor notification get`. | `monitor:read` |
-| `create_notification_list` | Create a notification list, matching `cronitor notification create`. | `monitor:write` |
-| `update_notification_list` | Update supplied notification-list fields by key, matching `cronitor notification update`. | `monitor:write` |
+| `get_metrics` | Answer trend questions like 'how has p90 duration changed this month' or 'how has queue_depth trended'. Returns time series for the requested built-in fields or one custom metric (each reported value on the same short windows job charts use for raw points, otherwise avg and count per bucket), per monitor per environment (or per region for checks), matching `monicli metric get`. Use metric_names to list known custom metric names. Requires at least one of monitors, groups, tags, or types. | `monitor:read` |
+| `get_aggregates` | Answer questions like 'how many times did the nightly import fail last week' or 'which checks had the worst success rate'. Returns totals for the range per monitor per environment (or per region for checks): run_count, complete_count, fail_count, tick_count, alert_count, event_count, duration_mean, downtime_seconds, uptime, and a derived success_rate, matching `monicli metric aggregate`. Requires at least one of monitors, groups, tags, or types. | `monitor:read` |
+| `list_status_pages` | List status pages with optional status and component expansions, matching `monicli statuspage list`. | `statuspage:read` |
+| `get_status_page` | Get one status page by key, matching `monicli statuspage get`. | `statuspage:read` |
+| `create_status_page` | Create a status page, matching `monicli statuspage create`. | `statuspage:write` |
+| `update_status_page` | Update supplied status-page fields by key, matching `monicli statuspage update`. | `statuspage:write` |
+| `delete_status_page` | Delete one status page by key, matching `monicli statuspage delete`. | `statuspage:write` |
+| `list_status_page_components` | List components, optionally filtered to one status page, matching `monicli statuspage component list`. | `statuspage:read` |
+| `create_status_page_component` | Add a monitor, group, or custom component to a status page, matching `monicli statuspage component create`. | `statuspage:write` |
+| `update_status_page_component` | Update supplied component fields or relationships, matching `monicli statuspage component update`. | `statuspage:write` |
+| `delete_status_page_component` | Delete one component by key, matching `monicli statuspage component delete`. | `statuspage:write` |
+| `list_issues` | List, filter, search, sort, and paginate issues, matching `monicli issue list`. Use detail=summary for triage without update history; get_issue for details. | `issue:read` |
+| `get_issue` | Get one issue by key with optional relationship expansions, matching `monicli issue get`. | `issue:read` |
+| `create_issue` | Create an issue, optionally publishing it to status pages, matching `monicli issue create`. | `issue:write` |
+| `update_issue` | Update supplied issue fields by key, matching `monicli issue update`. Relationship arrays replace existing relationships. The updates array replaces the history: omitted existing update keys are deleted, and entries without keys create new updates. Fetch the issue first; retrying unkeyed updates is not idempotent. | `issue:write` |
+| `resolve_issue` | Resolve one issue and reset its failing monitors to healthy by default, matching `monicli issue resolve`. | `issue:write` |
+| `delete_issue` | Delete one issue by key, matching `monicli issue delete`. | `issue:write` |
+| `bulk_update_issues` | Delete, change state, or assign multiple issues, matching `monicli issue bulk`. Resolving open issues resets their failing monitors by default. | `issue:write` |
+| `list_notification_lists` | List notification lists, matching `monicli notification list`. | `monitor:read` |
+| `get_notification_list` | Get one notification list by key, matching `monicli notification get`. | `monitor:read` |
+| `create_notification_list` | Create a notification list, matching `monicli notification create`. | `monitor:write` |
+| `update_notification_list` | Update supplied notification-list fields by key, matching `monicli notification update`. | `monitor:write` |
 | `delete_notification_list` | Delete one notification list by key; the default list cannot be deleted. | `monitor:write` |
-| `list_groups` | List monitor groups, matching `cronitor group list`. | `monitor:read` |
-| `get_group` | Get one group by key, matching `cronitor group get`. | `monitor:read` |
-| `create_group` | Create a group and optionally assign monitors, matching `cronitor group create`. | `monitor:write` |
-| `update_group` | Update a group's name or complete ordered monitor membership, matching `cronitor group update`. | `monitor:write` |
-| `delete_group` | Delete one group by key and its status-page components, matching `cronitor group delete`. | `monitor:write` |
-| `pause_group` | Pause every monitor in a group for a fixed number of hours, matching `cronitor group pause`. Retrying restarts the pause duration from the retry time. | `monitor:write` |
-| `resume_group` | Resume every paused monitor in a group, matching `cronitor group resume`. | `monitor:write` |
-| `list_environments` | List environments, matching `cronitor environment list`. | `monitor:read` |
-| `get_environment` | Get one environment by key, matching `cronitor environment get`. | `monitor:read` |
-| `create_environment` | Create an environment, matching `cronitor environment create`. | `monitor:write` |
-| `update_environment` | Update an environment's name or alerting behavior, matching `cronitor environment update`. | `monitor:write` |
-| `delete_environment` | Delete one non-default environment by key, matching `cronitor environment delete`. | `monitor:write` |
-| `list_maintenance_windows` | List and filter maintenance windows, matching `cronitor maintenance list`. | `issue:read` |
-| `get_maintenance_window` | Get one maintenance window by key, matching `cronitor maintenance get`. | `issue:read` |
-| `create_maintenance_window` | Schedule a maintenance window, matching `cronitor maintenance create`. | `issue:write` |
-| `update_maintenance_window` | Update supplied maintenance-window fields by key, matching `cronitor maintenance update`. | `issue:write` |
-| `delete_maintenance_window` | Delete one maintenance window by key, matching `cronitor maintenance delete`. | `issue:write` |
-| `list_sites` | List Monitor.io Sites, matching `cronitor site list`. | `site:read` |
-| `get_site` | Get one site by key, matching `cronitor site get`. | `site:read` |
-| `create_site` | Create a Monitor.io site, matching `cronitor site create`. The response includes the install snippet. | `site:write` |
-| `update_site` | Update supplied site settings by key, matching `cronitor site update`. | `site:write` |
-| `delete_site` | Delete one site by key and all its associated monitors, matching `cronitor site delete`. | `site:write` |
-| `query_site` | Query site aggregations, breakdowns, time series, funnels, search options, error groups, or explain traffic spikes, matching `cronitor site query`. Site exclude rules hide matching historical events from all site queries; each explain suggested_filters entry carries its {dimension, operator, value} query filter plus exclude_rule (pass non-null exclude_rule to create_site_exclude_rule; null for unsupported dimensions). Use describe_site_query for metric meanings, valid combinations, and complete local-day examples. | `site:read` |
-| `list_site_errors` | List JavaScript errors, optionally for one site, matching `cronitor site error list`. | `site:read` |
-| `get_site_error` | Get one JavaScript error by key, matching `cronitor site error get`. | `site:read` |
+| `list_groups` | List monitor groups, matching `monicli group list`. | `monitor:read` |
+| `get_group` | Get one group by key, matching `monicli group get`. | `monitor:read` |
+| `create_group` | Create a group and optionally assign monitors, matching `monicli group create`. | `monitor:write` |
+| `update_group` | Update a group's name or complete ordered monitor membership, matching `monicli group update`. | `monitor:write` |
+| `delete_group` | Delete one group by key and its status-page components, matching `monicli group delete`. | `monitor:write` |
+| `pause_group` | Pause every monitor in a group for a fixed number of hours, matching `monicli group pause`. Retrying restarts the pause duration from the retry time. | `monitor:write` |
+| `resume_group` | Resume every paused monitor in a group, matching `monicli group resume`. | `monitor:write` |
+| `list_environments` | List environments, matching `monicli environment list`. | `monitor:read` |
+| `get_environment` | Get one environment by key, matching `monicli environment get`. | `monitor:read` |
+| `create_environment` | Create an environment, matching `monicli environment create`. | `monitor:write` |
+| `update_environment` | Update an environment's name or alerting behavior, matching `monicli environment update`. | `monitor:write` |
+| `delete_environment` | Delete one non-default environment by key, matching `monicli environment delete`. | `monitor:write` |
+| `list_maintenance_windows` | List and filter maintenance windows, matching `monicli maintenance list`. | `issue:read` |
+| `get_maintenance_window` | Get one maintenance window by key, matching `monicli maintenance get`. | `issue:read` |
+| `create_maintenance_window` | Schedule a maintenance window, matching `monicli maintenance create`. | `issue:write` |
+| `update_maintenance_window` | Update supplied maintenance-window fields by key, matching `monicli maintenance update`. | `issue:write` |
+| `delete_maintenance_window` | Delete one maintenance window by key, matching `monicli maintenance delete`. | `issue:write` |
+| `list_sites` | List Monitor.io Sites, matching `monicli site list`. | `site:read` |
+| `get_site` | Get one site by key, matching `monicli site get`. | `site:read` |
+| `create_site` | Create a Monitor.io site, matching `monicli site create`. The response includes the install snippet. | `site:write` |
+| `update_site` | Update supplied site settings by key, matching `monicli site update`. | `site:write` |
+| `delete_site` | Delete one site by key and all its associated monitors, matching `monicli site delete`. | `site:write` |
+| `query_site` | Query site aggregations, breakdowns, time series, funnels, search options, error groups, or explain traffic spikes, matching `monicli site query`. Site exclude rules hide matching historical events from all site queries; each explain suggested_filters entry carries its {dimension, operator, value} query filter plus exclude_rule (pass non-null exclude_rule to create_site_exclude_rule; null for unsupported dimensions). Use describe_site_query for metric meanings, valid combinations, and complete local-day examples. | `site:read` |
+| `list_site_errors` | List JavaScript errors, optionally for one site, matching `monicli site error list`. | `site:read` |
+| `get_site_error` | Get one JavaScript error by key, matching `monicli site error get`. | `site:read` |
 | `list_site_exclude_rules` | List exclude rules configured for a site. | `site:read` |
 | `create_site_exclude_rule` | Create an exclude rule for a site to drop matching traffic at intake and hide matching history from queries and alerts. Pass dry_run=true to preview 30-day matching session and event counts before saving. | `site:write` |
 | `delete_site_exclude_rule` | Delete an exclude rule from a site and restore any hidden historical data. | `site:write` |

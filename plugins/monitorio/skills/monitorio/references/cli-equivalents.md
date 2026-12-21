@@ -1,10 +1,10 @@
 # CLI and REST equivalents
 
-The hosted MCP tools, Monicli, and the REST API expose the same account resources. Use whichever path is available (see the connection triage in `SKILL.md`). Sources: https://cronitor.io/docs/monitorio-cli.md and https://cronitor.io/docs/api.md.
+The hosted MCP tools, Monicli, and the REST API expose the same account resources. Use whichever path is available (see the connection triage in `SKILL.md`). Sources: https://monitor.io/docs/monitorio-cli.md and https://monitor.io/docs/api.md.
 
 For interactive CLI setup, check `monicli auth login --help` for PKCE support. Use `monicli auth login` when the browser is on the same machine. Pass `--timeout 30m` so the CLI waits long enough for a relayed link. Use `--no-browser` only when the browser is on another machine: the human runs `monicli auth login --no-browser --timeout 30m` in their terminal, signs in or creates an account through the displayed browser URL, then pastes the full callback URL directly into the waiting hidden CLI prompt. Once you open the link, finish signing in within about 5 minutes. Restarting login invalidates the previous URL. Never request the callback URL in chat. `monicli signup` is an alias. Check `monicli auth status`, then make a read-only resource call. Use the same config path throughout; see `setup.md#1-connect`. Do not log out automatically: `monicli auth logout` revokes the machine credential and jobs using it stop authenticating.
 
-REST requests use HTTP Basic auth with the API key as the username and an empty password: `curl https://cronitor.io/api/monitors -u "$CRONITOR_API_KEY:"`. Send `Cronitor-Version: 2025-11-28` for the current schema. Monicli reads its saved config or `CRONITOR_API_KEY` from the environment; explicit keys remain useful for CI and containers. Never pass a literal key as `--api-key`. The installed command's `monicli <resource> <operation> --help` is authoritative for its version.
+REST requests use HTTP Basic auth with the API key as the username and an empty password: `curl https://monitor.io/api/monitors -u "$MONITORIO_API_KEY:"`. Send `Cronitor-Version: 2025-11-28` for the current schema. Monicli reads its saved config or `MONITORIO_API_KEY` from the environment; explicit keys remain useful for CI and containers. Never pass a literal key as `--api-key`. The installed command's `monicli <resource> <operation> --help` is authoritative for its version.
 
 ## Discovery and status
 
@@ -71,7 +71,7 @@ REST requests use HTTP Basic auth with the API key as the username and an empty 
 |------|----------|-------------|------|
 | Sites | `list_sites`, `get_site`, `create_site`, `update_site`, `delete_site` | `monicli site <list|get|create|update|delete>` | `/api/sites[/K]` |
 | Query analytics | `query_site({...})` | `monicli site query --site K ...` | `POST /api/sites/query` |
-| JavaScript errors | `list_site_errors`, `get_site_error` | `monicli site error list --site K`, `monicli site error get E` | see https://cronitor.io/docs/sites-api.md |
+| JavaScript errors | `list_site_errors`, `get_site_error` | `monicli site error list --site K`, `monicli site error get E` | see https://monitor.io/docs/sites-api.md |
 
 ## Error tracking
 
@@ -89,4 +89,4 @@ REST requests use HTTP Basic auth with the API key as the username and an empty 
 
 `monicli error app list` masks each ingest key in its table; `--format json` prints it in full. `rotate-key` and `delete` prompt; pass `--yes` once the human has agreed. JavaScript errors from a RUM site are under `monicli site error`.
 
-Per-resource REST documentation: https://cronitor.io/docs/monitors-api.md, https://cronitor.io/docs/metrics-api.md, https://cronitor.io/docs/groups-api.md, https://cronitor.io/docs/notifications-api.md, https://cronitor.io/docs/integrations-api.md, https://cronitor.io/docs/environments-api.md, https://cronitor.io/docs/issues-api.md, https://cronitor.io/docs/maintenance-windows-api.md, https://cronitor.io/docs/statuspages-api.md, https://cronitor.io/docs/sites-api.md, https://cronitor.io/docs/errors-api.md, https://cronitor.io/docs/telemetry-api.md.
+Per-resource REST documentation: https://monitor.io/docs/monitors-api.md, https://monitor.io/docs/metrics-api.md, https://monitor.io/docs/groups-api.md, https://monitor.io/docs/notifications-api.md, https://monitor.io/docs/integrations-api.md, https://monitor.io/docs/environments-api.md, https://monitor.io/docs/issues-api.md, https://monitor.io/docs/maintenance-windows-api.md, https://monitor.io/docs/statuspages-api.md, https://monitor.io/docs/sites-api.md, https://monitor.io/docs/errors-api.md, https://monitor.io/docs/telemetry-api.md.

@@ -79,7 +79,7 @@ New error in Billing API, production: KeyError: token.
 41 events since 14:02 UTC, unhandled, first in release 2026.12.3.
 Cause: billing/charge.py:88 reads card["token"]; requests from the 2026.12.3 mobile client send "payment_token". Seen in 5 of 5 events.
 I can open a pull request that accepts both fields. Should I?
-https://cronitor.io/app/errors/err_0123456789abcdef
+https://monitor.io/app/errors/err_0123456789abcdef
 ```
 
 Line 3 says what you observed and what you infer. No cause yet: say what you ruled out and what you are checking next.

@@ -63,7 +63,7 @@ Send one unique `info`-level test message and flush it (or pass `"create_monitor
 Poll until it appears (ingest is asynchronous, so retry a few times):
 
 ```text
-list_errors({"app": "app_0123456789abcdef", "q": "cronitor-verify-1234"})
+list_errors({"app": "app_0123456789abcdef", "q": "monitorio-verify-1234"})
 ```
 
 ### 4. Verify or customize the alert monitor

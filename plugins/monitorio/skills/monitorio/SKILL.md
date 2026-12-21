@@ -1,6 +1,6 @@
 ---
 name: monitorio
-description: Onboard a project, connect, audit, add, investigate, query, and change Monitor.io (and Cronitor) monitoring and error tracking for cron jobs, background workers, heartbeats, websites, APIs, MCP servers, and application exceptions through the hosted MCP server, CLI, or the REST API. Use when a human mentions Monitor.io or Cronitor, asks whether scheduled jobs or endpoints are monitored, wants error tracking for application exceptions, wants alerts when a job fails or a site goes down, asks why a monitor or error group is failing, wants failure counts or duration trends, or asks to change monitor, alert, status page, or environment configuration. Also use when asked for a sweep or a daily report, when a new error or an alert comes in, during an incident, or to set up a routine that runs you on a schedule. Includes task recipes, playbooks, a tool reference, CLI and REST equivalents, the monitor YAML format, and scripts that check the connection path and inventory scheduled work.
+description: Onboard a project, connect, audit, add, investigate, query, and change Monitor.io (and Cronitor) monitoring and error tracking for cron jobs, background workers, heartbeats, websites, APIs, MCP servers, and application exceptions through the hosted MCP server, Monicli, the SDKs, or the REST API. Use when a human mentions Monitor.io or Cronitor, asks whether scheduled jobs or endpoints are monitored, wants error tracking for application exceptions, wants alerts when a job fails or a site goes down, asks why a monitor or error group is failing, wants failure counts or duration trends, or asks to change monitor, alert, status page, or environment configuration. Also use when asked for a sweep or a daily report, when a new error or an alert comes in, during an incident, or to set up a routine that runs you on a schedule. Includes task recipes, playbooks, a tool reference, CLI and REST equivalents, the monitor YAML format, and scripts that check the connection path and inventory scheduled work.
 license: MIT
 metadata:
   version: "1.1.0"
@@ -15,12 +15,12 @@ Monitor.io monitors cron jobs, background workers, heartbeats, websites, APIs, M
 
 ## When to use
 
-- The human names Cronitor, `monicli exec`, a ping URL, or the Cronitor MCP server.
+- The human names Monitor.io, Cronitor, Monicli, a Monitor.io SDK, a ping URL, or the Monitor.io MCP server.
 - The human asks whether their cron jobs, scheduled tasks, workers, or endpoints are monitored, or asks you to "add monitoring" or set up monitoring for a project.
 - The human wants error tracking for application exceptions, or asks about an error group.
 - The human asks why a monitor is failing, what is failing, or how often something failed or how long it takes.
-- The human asks to change a monitor, alert route, notification list, group, environment, status page, issue, or maintenance window in Cronitor.
-- You are creating a scheduled job and the account has Cronitor: create a monitor and have the job report to it.
+- The human asks to change a monitor, alert route, notification list, group, environment, status page, issue, or maintenance window in Monitor.io.
+- You are creating a scheduled job and the account has Monitor.io: create a monitor and have the job report to it.
 - You were started on a schedule or by an alert, or the human asks for a sweep, a report, or what to do about a new error or an incident: go to [Playbooks](#playbooks).
 
 ## Start with the user's request
@@ -42,6 +42,7 @@ Do only what the human asked. "Evaluate our monitoring" does not authorize chang
 
 - Not sure how to connect? Run `scripts/doctor.sh`. It never prints secrets.
 - Looking for scheduled work? Run `scripts/find-schedulers.sh`.
+- Code reports through the language's SDK. Shell commands and crontabs report through Monicli (`monicli exec`, `monicli sync`). Use raw HTTP only when neither can be installed.
 - One key sends pings and errors: `MONITORIO_INGEST_KEY`, set to the `ingest_key` a tool returned. To manage monitors, use the MCP tools or `monicli auth login`, not a key.
 - Only an API key, no MCP and no CLI? Use the REST API: `references/cli-equivalents.md`.
 
@@ -56,7 +57,7 @@ For what happens after monitoring is set up. Read the one file the request needs
 | Something is broken and people need to know: who to tell, how fast, what to say | `playbooks/incident.md` |
 | Asked to run every morning, to start when something fails, or to remember what you found last time | `playbooks/routines.md` |
 
-In a playbook, `tool({...})` is a Cronitor MCP call and `monicli ...` is Monicli. Use whichever is connected.
+In a playbook, `tool({...})` is a Monitor.io MCP call and `monicli ...` is Monicli. Use whichever is connected.
 
 ## What you may do
 
@@ -77,7 +78,7 @@ No block: level 1, report in this conversation, wake nobody, watch the default e
 
 | Level | Without asking | Stop at |
 | --- | --- | --- |
-| 0 Report only | Read Cronitor, the repository and logs. Say what you found | Proposing a change |
+| 0 Report only | Read Monitor.io, the repository and logs. Say what you found | Proposing a change |
 | 1 Propose and ask (default) | Describe the exact change, then ask one yes-or-no question | Making it |
 | 2 Open a pull request | Branch, fix, open the pull request. Keep an issue that is not on a status page current | Merging, deploying, touching a running system |
 | 3 Change production | Only what `Allowed production actions` names, once per problem. With no list, this is level 2 | Everything not on that list |
@@ -107,4 +108,4 @@ Always ask, at every level:
 - `references/cli-equivalents.md`: task to MCP tool to CLI command to REST endpoint.
 - `references/monitor-yaml.md`: the YAML format `monicli sync` and `export_monitors` use.
 - `scripts/doctor.sh`: connection-path check. `scripts/find-schedulers.sh`: scheduled-work inventory.
-- Docs index for agents: https://cronitor.io/llms.txt
+- Docs index for agents: https://monitor.io/llms.txt

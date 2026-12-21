@@ -3,7 +3,7 @@
 #
 # Read-only and best-effort: it never modifies anything, skips what it cannot
 # read, and always exits 0. Output is plain text grouped by source so an agent
-# can match each scheduler entry against Cronitor monitors.
+# can match each scheduler entry against Monitor.io monitors.
 
 ROOT=${1:-.}
 PRUNE='-name .git -o -name node_modules -o -name vendor -o -name .venv -o -name venv -o -name __pycache__ -o -name dist -o -name build'
@@ -173,13 +173,13 @@ platform=$( {
 } | sort -u)
 if [ -n "$platform" ]; then echo "$platform"; else echo "(none found)"; fi
 
-# 10. Existing Cronitor integration points
-section "Existing Cronitor references"
+# 10. Existing Monitor.io and Cronitor integration points
+section "Existing Monitor.io and Cronitor references"
 cron_refs=$( {
-  find_files '*' | xargs -0 grep -I -l -E '(cronitor|monicli) exec|CRONITOR=[A-Za-z0-9_-]|MONITORIO=[A-Za-z0-9_-]|cronitor/shell|(cronitor|monicli) ping|cronitor\.link|CRONITOR_API_KEY|CRONITOR_PING_API_KEY|MONITORIO_(API|INGEST)_KEY|import cronitor|require\(.cronitor|cronitorio/' 2>/dev/null
+  find_files '*' | xargs -0 grep -I -l -E '(cronitor|monicli) exec|CRONITOR=[A-Za-z0-9_-]|MONITORIO=[A-Za-z0-9_-]|(cronitor|monicli)/shell|(cronitor|monicli) ping|cronitor\.link|ingest\.monitor\.io|CRONITOR_API_KEY|CRONITOR_PING_API_KEY|MONITORIO_(API|INGEST)_KEY|import (cronitor|monitorio)|require\(.cronitor|@monitorio/sdk|cronitorio/' 2>/dev/null
 } | sort -u | head -n 50)
 if [ -n "$cron_refs" ]; then echo "$cron_refs"; else echo "(none found)"; fi
 
 echo ""
-echo "Done. Match each entry above against Cronitor with search_monitors or 'monicli monitor list'."
+echo "Done. Match each entry above against Monitor.io with search_monitors or 'monicli monitor list'."
 exit 0

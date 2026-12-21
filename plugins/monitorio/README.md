@@ -8,11 +8,13 @@ Monitor.io monitors cron jobs, background workers, heartbeats, websites, APIs, M
 - **Monitor.io skill.** Task recipes for onboarding a project, auditing coverage, adding monitoring, investigating failures, querying metrics, and changing configuration, plus a tool reference and two helper scripts.
 - **Playbooks**, inside the skill's `playbooks/` folder: what to check on a schedule, what to do when a new error comes in, what to tell people during an incident, and how to run your agent unattended. Each is a list of Monitor.io MCP calls and CLI commands. Remove or edit any of them.
 
+With your approval, your agent adds a [Monitor.io SDK](https://monitor.io/docs/sdks) to code that runs jobs and workers, and wraps shell commands and crontabs with [Monicli](https://monitor.io/docs/monitorio-cli). The plugin itself installs neither.
+
 ## What runs on your machine
 
 The skill includes two read-only shell scripts. Your agent runs them only when a recipe calls for it.
 
-- `scripts/doctor.sh` checks whether the CLI is installed, whether `CRONITOR_API_KEY` is set (without printing it), and whether `https://monitor.io/mcp` is reachable. It makes one HTTPS request to that URL and sends no data.
+- `scripts/doctor.sh` checks whether Monicli is installed, whether `MONITORIO_API_KEY` is set (without printing it), and whether `https://monitor.io/mcp` is reachable. It makes one HTTPS request to that URL and sends no data.
 - `scripts/find-schedulers.sh` lists scheduled work on the host and in the current project, such as crontabs, systemd timers, Kubernetes CronJobs, and scheduled GitHub Actions. It reads local files only and makes no network requests.
 
 Neither script changes anything on your machine.

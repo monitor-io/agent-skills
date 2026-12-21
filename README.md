@@ -28,6 +28,24 @@ codex plugin marketplace add monitor-io/agent-skills && codex plugin add monitor
 agy plugin install https://github.com/monitor-io/agent-skills                                         # Antigravity
 ```
 
+## What your agent sets up
+
+Your agent picks the tool for each thing it finds. One key, `MONITORIO_INGEST_KEY`, sends pings and errors.
+
+| In your project | Your agent uses |
+|-----------------|-----------------|
+| Code that runs jobs, workers or loops | A [Monitor.io SDK](https://monitor.io/docs/sdks): Python, Node.js, Ruby, PHP, Go, Rust, .NET, Java |
+| Shell commands, crontabs and CI steps | [Monicli](https://monitor.io/docs/monitorio-cli): `monicli exec` wraps a command, `monicli sync` reads a crontab |
+| Exceptions | The same SDK, reporting to an Error App |
+| Websites, APIs and ports | Checks that Monitor.io runs. Nothing to install |
+
+Monicli also does everything the MCP server does, for an agent that only has a shell:
+
+```bash
+curl -fsSL 'https://monitor.io/install.sh?sudo=1' | sh
+monicli auth login
+```
+
 ## What is in it
 
 [`monitorio/SKILL.md`](monitorio/SKILL.md) is the entry. It connects, sets monitoring up, and sends your agent to one playbook when the request needs it. Each playbook is a list of Monitor.io MCP calls and CLI commands, with an example of the reply.

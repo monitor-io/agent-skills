@@ -41,7 +41,7 @@ monicli issue list --state unresolved --env production
 | Tell the team now | One message to `Report to` | A monitor failing, or a new or regressed error, in a watched environment; an open issue nobody has |
 | Hold | Put it in the next sweep report | Other environments; a failure that recovered; a paused monitor; a number that drifted |
 
-`failing_since` and `tags` from `list_failing_monitors` answer "tagged critical, failing for 10 minutes". An issue row with `state` `unresolved` and no `assigned_to` answers "nobody on it". Cronitor has no tool that pages someone: use the messaging tool your human gave you, or say you have none.
+`failing_since` and `tags` from `list_failing_monitors` answer "tagged critical, failing for 10 minutes". An issue row with `state` `unresolved` and no `assigned_to` answers "nobody on it". Monitor.io has no tool that pages someone: use the messaging tool your human gave you, or say you have none.
 
 ## 3. First notice
 

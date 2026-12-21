@@ -38,12 +38,12 @@ Add `--format json` to a CLI line for the API response.
 ## 3. What changed since last time
 
 ```bash
-mkdir -p .cronitor && touch .cronitor/failing.last
+mkdir -p .monitorio && touch .monitorio/failing.last
 monicli monitor list --state failing --env production --page-size 1000 --format json \
-  | jq -r '.monitors[].key' | sort > .cronitor/failing.now
-comm -13 .cronitor/failing.last .cronitor/failing.now   # failing now, was not last time
-comm -23 .cronitor/failing.last .cronitor/failing.now   # was failing, is not now
-mv .cronitor/failing.now .cronitor/failing.last
+  | jq -r '.monitors[].key' | sort > .monitorio/failing.now
+comm -13 .monitorio/failing.last .monitorio/failing.now   # failing now, was not last time
+comm -23 .monitorio/failing.last .monitorio/failing.now   # was failing, is not now
+mv .monitorio/failing.now .monitorio/failing.last
 ```
 
 With MCP only, write the `key` values from `list_failing_monitors` to the same file. A key that left the list recovered or was paused: check the paused list first.
@@ -87,7 +87,7 @@ monicli site query --site SITE_KEY --type aggregation --metric session_count,err
 One message. Lead with what changed. Leave out empty sections.
 
 ```text
-Cronitor sweep, production, last 24h
+Monitor.io sweep, production, last 24h
 
 Needs a person:
 - nightly-export failing since 02:00 UTC, exit code 1: db-replica-2 refused connections. Nobody has it.
@@ -102,7 +102,7 @@ Quiet on purpose:
 Checked: 42 monitors, 1 failing, 1 paused; 1 open issue; 1 new error.
 ```
 
-All clear is one line: `Cronitor sweep, production, last 24h: 42 monitors passing, no open issues, no new errors.`
+All clear is one line: `Monitor.io sweep, production, last 24h: 42 monitors passing, no open issues, no new errors.`
 
 ## Mistakes
 
