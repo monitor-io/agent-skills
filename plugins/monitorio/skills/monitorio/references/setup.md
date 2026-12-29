@@ -80,9 +80,9 @@ Then add the SDK with the repository's package manager:
 | [Go](https://monitor.io/docs/sdk-go.md) | `go get github.com/monitor-io/monitorio-go/v2` | `monitorio.Job("nightly-backup", func() (any, error) { ... })` | `monitorio.NewMonitor("queue-worker").Ping(monitorio.PingOptions{Metrics: map[string]float64{"queue_depth": 12}})` |
 | [Rust](https://monitor.io/docs/sdk-rust.md) | `cargo add monitorio` | `let c = Client::from_env(); c.job("nightly-backup", run_backup)` | `c.monitor("queue-worker").ping(PingOptions::new().metric("queue_depth", 12))` |
 | [.NET](https://monitor.io/docs/sdk-dotnet.md) | `dotnet add package Monitorio.Sdk` | `var m = new MonitorioClient(new MonitorioOptions()); await m.JobAsync("nightly-backup", async () => { ... })` | `await m.Monitor("queue-worker").PingAsync(new PingOptions { Metrics = new Dictionary<string, double> { ["queue_depth"] = 12 } })` |
-| [Java](https://monitor.io/docs/sdk-java.md) | `io.cronitor:client` | `client.run("nightly-backup")`, then `client.complete(...)` or `client.fail(...)` | `client.tick("queue-worker")` |
+| [Java](https://monitor.io/docs/sdk-java.md) | `io.github.monitor-io:monitorio-java` | `client.run("nightly-backup")`, then `client.complete(...)` or `client.fail(...)` | `client.tick("queue-worker")` |
 
-Java reads its key from your code: set `CRONITOR_API_KEY` to the same `ingest_key`. For Celery, Sidekiq, Laravel, and other frameworks, use the integration on the SDK page.
+Java reads `MONITORIO_API_KEY` from the environment with `new MonitorioClient()` (set it to the same `ingest_key`), or accepts the key in the constructor. For Celery, Sidekiq, Laravel, and other frameworks, use the integration on the SDK page.
 
 For shell commands and host cron, wrap the command with Monicli. It uses its own login. In a container or CI, set `MONITORIO_INGEST_KEY` to the same `ingest_key`.
 
